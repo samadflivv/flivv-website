@@ -309,7 +309,7 @@ const AboutFlivv = () => {
                         <div className="relative aspect-[4/5] overflow-hidden rounded-sm">
                             <img src={ASSETS.flivvOffice} alt="Flivv Developers Office" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
                             <div className="absolute bottom-0 left-0 bg-[#CE1126] text-white p-6 w-3/4">
-                                <p className="font-serif text-3xl">14+</p>
+                                <p className="font-serif text-3xl">15+</p>
                                 <p className="text-xs uppercase tracking-widest mt-1">Years of Excellence</p>
                             </div>
                         </div>
@@ -326,7 +326,7 @@ const AboutFlivv = () => {
                         
                         <div className="space-y-6 text-gray-300 font-light leading-relaxed text-lg">
                             <p>
-                                With over 14+ years of experience in business, Flivv has built a strong reputation for reliability and service excellence. Over the past 4 years, Flivv Developers has successfully established a strong presence in the real estate sector.
+                                With over 15+ years of experience in business, Flivv has built a strong reputation for reliability and service excellence. Over the past 5+ years, Flivv Developers has successfully established a strong presence in the real estate sector.
                             </p>
                             <p>
                                 We specialize in the development and marketing of open plot projects, with a focus on long-term real estate investment goals.

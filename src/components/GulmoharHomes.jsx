@@ -985,18 +985,18 @@ export default function GulmoharHomes() {
               
               <div className="space-y-6 text-lg leading-relaxed font-light mb-6 font-montserrat text-justify">
                 <p>
-                  With over 14+ years of experience in business, Flivv has built a strong reputation for reliability and service excellence. Over the past 4 years, Flivv Developers has successfully established a strong presence in the real estate sector. 
+                  With over 15+ years of experience in business, Flivv has built a strong reputation for reliability and service excellence. Over the past 5+ years, Flivv Developers has successfully established a strong presence in the real estate sector. 
                 </p>
                 <p>
-                  We specialize in the development and marketing of open plot projects, with focus on long-term real estate investment goals. With 07 projects in our portfolio, we offer trustworthy companionship, backed by lifetime advisory and customer relationship management.
+                  We specialize in the development and marketing of open plot projects, with focus on long-term real estate investment goals. With 08 projects in our portfolio, we offer trustworthy companionship, backed by lifetime advisory and customer relationship management.
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-6 lg:mb-12">
                 {[
                   { label: 'Projects', value: '08' },
-                  { label: 'Years Experience', value: '14+' },
-                  { label: 'Growing Customers', value: '500+' },
+                  { label: 'Years of Legacy', value: '15+' },
+                  { label: 'Growing Customers', value: '650+' },
                   { label: 'Satisfaction Rate', value: '100%' }
                 ].map((stat, index) => (
                   <motion.div

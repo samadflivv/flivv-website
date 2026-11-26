@@ -88,7 +88,7 @@ const FaqSection = () => {
     {
       question: "How long have you been in the Real Estate business in Hyderabad?",
       answer:
-        "It's been 4 years since we diversified into Real Estate from IT. Having successfully provided IT services for over a decade, we are now also giving our best in Real Estate.",
+        "It's been 5+ years since we diversified into Real Estate from IT. Having successfully provided IT services for over a decade, we are now also giving our best in Real Estate.",
     },
     {
       question: "What types of properties do you specialize in?",
