@@ -26,13 +26,13 @@ import { ArrowRight, X } from "lucide-react";
  */
 
 const STRIP_TEXT =
-  "We're hosting our Final Gulmohar Homes Sales Meet on 01 Nov 2026. Unlock never-before discounts \u2014 Book your visit now!";
+  "We're hosting our First Sales Meet at Emerald County on 05 Dec 2026, Saturday. Get ready to unlock great deals \u2014 Book your visit now!";
 const CTA_LABEL = "RSVP Now";
 const MODAL_TITLE = "Book your site visit";
 
 const HUBSPOT = {
   portalId: "21626983",
-  formId: "6450d9aa-617b-413b-93b4-9aa7f5450ed6",
+  formId: "abad749c-5c2d-4406-9f39-3a641c1b25b0",
   region: "na2",
   scriptUrl: "https://js-na2.hsforms.net/forms/embed/21626983.js",
   scriptId: "flivv-announcement-hubspot-embed",

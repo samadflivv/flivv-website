@@ -920,7 +920,6 @@ function AddEditEventModal({ isOpen, onClose, onSave, mode = 'add', initialData 
                     name="city"
                     value={formData.city}
                     onChange={handleChange}
-                    required
                     disabled={isSubmitting}
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
                     placeholder="Enter city"

@@ -71,9 +71,9 @@ export default function EventFormPage() {
             <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 mb-3">
               Join us for Sales Meet - Featuring Premium Investment Options
             </h1>
-            <p className="text-lg font-semibold text-gray-600">
+            {/* <p className="text-lg font-semibold text-gray-600">
               Venue: Gulmohar Homes, Shadnagar
-            </p>
+            </p> */}
           </div>
           
           {/* Form Container with Loading State */}
