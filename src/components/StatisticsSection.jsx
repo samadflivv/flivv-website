@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 
 // Fallback data, used when the CMS is not connected or returns nothing
 const fallbackStats = [
-  { value: "08", label: "Projects" },
-  { value: "450+", label: "Registrations" },
+  { value: "11", label: "Projects" },
+  { value: "450+", label: "Registrations Done" },
   { value: "650+", label: "Growing Customers" },
   { value: "15+", label: "Years of Legacy" },
   { value: "5+", label: "Years of Real Estate" },
