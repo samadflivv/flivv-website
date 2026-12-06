@@ -13,15 +13,39 @@ const ContactpageSecondsection = () => {
       country: "Gulmohar Homes",
       city: "Shadnagar",
       address: "An elegant extension of Gulmohar Villas, offering HMDA & RERA-approved villa plots with serene living and excellent investment potential.",
+      link: "/gulmoharhomes",
       status: "active"
     },
+
     {
+      country: "Golden Park",
+      city: "Shadnagar",
+      address: "DTCP-approved, Golden Park is a 70-acre venture in Shadnagar, offering 30 residential and 14 commercial plots, with existing homes and an established neighbourhood",
+      status: "active"
+    },
+
+    {
+      country: "Emerald County",
+      city: "Thimmapur",
+      address: "HMDA & RERA-approved, Emerald County is a fully developed 5.20-acre venture near Thimmapur, just 2.5 km from NH-44, featuring modern amenities and clear titles",
+      status: "active"
+    },
+{
       country: "Gulmohar Villas",
       city: "Shadnagar",
       address: "Our first-ever HMDA-approved 22-acre villa plot project in Nagulapally, Shadnagar, designed to enhance community living",
       link: "/gulmoharvillas",
       status: "active"
     },
+
+    
+    {
+      country: "Airport Drive",
+      city: "Kothur",
+      address: "Airport Drive is a 40-acre GP layout in Kothur, featuring 70 exclusive plots. The venture is fully developed, with LRS paid and HMDA proceedings for individual plots approved and completed",
+      status: "coming-soon"
+    },
+
     {
       country: "Airport Town",
       city: "Kothur - Penjerla Road",

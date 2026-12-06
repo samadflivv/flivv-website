@@ -1541,5 +1541,24 @@
     "updatedAt": "2026-12-03T11:05:29.938Z",
     "isPublished": true,
     "capacity": ""
+  },
+  {
+    "title": "Sales Meet at Airport Drive",
+    "description": "1:1 Sales Meet\n\n",
+    "start": "2026-12-20T05:00:00.000Z",
+    "end": "2026-12-20T11:30:00.000Z",
+    "country": "India",
+    "countryLabel": "Hyderabad",
+    "city": "beside Airport Town.",
+    "venue": "Kothur–Penjerla Road",
+    "type": "Sales Meet",
+    "tags": [],
+    "rsvpUrl": "http://flivvdevelopers.com/eventsform",
+    "organizer": "Flivv",
+    "id": "evt-1796561448274-zuovidhrr",
+    "createdAt": "2026-12-06T12:50:48.274Z",
+    "updatedAt": "2026-12-06T13:01:01.754Z",
+    "isPublished": true,
+    "capacity": ""
   }
 ]

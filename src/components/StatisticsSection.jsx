@@ -5,7 +5,8 @@ import React, { useEffect, useRef, useState } from "react";
 // Fallback data, used when the CMS is not connected or returns nothing
 const fallbackStats = [
   { value: "11", label: "Projects" },
-  { value: "450+", label: "Registrations Done" },
+  { value: "450+", label: "Registrations" },
+  { value: "100+", label: "Acres Sold" },
   { value: "650+", label: "Growing Customers" },
   { value: "15+", label: "Years of Legacy" },
   { value: "5+", label: "Years of Real Estate" },
@@ -82,36 +83,45 @@ const StatisticsSection = ({ stats = fallbackStats }) => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="px-4 sm:px-8 md:px-6 mt-20 mb-24">
-      {/* 3 columns = 2 rows for 6 stats */}
-      <div className="mx-auto max-w-5xl grid grid-cols-3 text-center">
-        {stats.map((stat, index) => {
-          const isFirstRow = index < 3;
-          const isFirstInRow = index % 3 === 0;
-
-          return (
+    <section
+      ref={sectionRef}
+      className="relative px-4 sm:px-8 md:px-6 mt-20 mb-24"
+    >
+      <div className="mx-auto max-w-5xl">
+        {/* flex-wrap + justify-center keeps each row centered,
+            including a short last row (4 + 3 for 7 stats) */}
+        <div className="flex flex-wrap justify-center gap-4 md:gap-6">
+          {stats.map((stat, index) => (
             <div
               key={index}
-              className={[
-                "flex flex-col items-center justify-center px-2 md:px-6 py-8 md:py-12",
-                isFirstRow ? "border-b border-neutral-300/60" : "",
-                !isFirstInRow ? "border-l border-neutral-300/60" : "",
-              ].join(" ")}
+              className="group w-[calc(50%-0.5rem)] md:w-[calc(25%-1.125rem)]"
             >
-              <h1 className="text-4xl sm:text-5xl md:text-7xl font-normal leading-none tabular-nums">
-                <AnimatedNumber
-                  targetStr={stat.value}
-                  duration={1500 + index * 300}
-                  delay={index * 150}
-                  trigger={inView}
-                />
-              </h1>
-              <h2 className="text-sm sm:text-base md:text-xl font-semibold mt-3 md:mt-6">
-                {stat.label}
-              </h2>
+              <div
+                className="relative h-full flex flex-col items-center justify-center text-center
+                           rounded-2xl border border-neutral-200 bg-white/70 backdrop-blur-sm
+                           px-4 py-8 md:py-10 shadow-sm
+                           transition-all duration-300 ease-out
+                           hover:-translate-y-1 hover:shadow-lg hover:border-neutral-300"
+              >
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal leading-none tabular-nums bg-gradient-to-b from-neutral-900 to-neutral-500 bg-clip-text text-transparent">
+                  <AnimatedNumber
+                    targetStr={stat.value}
+                    duration={1500 + index * 300}
+                    delay={index * 150}
+                    trigger={inView}
+                  />
+                </h1>
+
+                {/* Accent line */}
+                <span className="mt-4 h-0.5 w-8 rounded-full bg-neutral-300 transition-all duration-300 group-hover:w-14 group-hover:bg-neutral-900" />
+
+                <h2 className="mt-4 text-sm sm:text-base md:text-lg font-semibold text-neutral-700">
+                  {stat.label}
+                </h2>
+              </div>
             </div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );

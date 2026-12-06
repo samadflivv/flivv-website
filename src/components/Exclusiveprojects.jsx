@@ -57,7 +57,7 @@ const projectsData = [
   //   href: "/airporttown",
   //   priority: false
   // },
-  
+
   {
     id: 3,
     title: "Gulmohar Villas",
@@ -68,6 +68,37 @@ const projectsData = [
     hasBadge: false,
     priority: true
   },
+
+  {
+    id: 4,
+    title: "Golden Park",
+    location: "Shadnagar",
+    imageKey: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Golden%20Park/gp-front2edited.jpeg",
+    description: "DTCP-approved, Golden Park is a 70-acre venture in Shadnagar, offering 30 residential and 14 commercial plots, with existing homes and an established neighbourhood.",
+    hasBadge: false,
+    priority: true
+  },
+
+  {
+    id: 5,
+    title: "Emerald County",
+    location: "Thimmapur",
+    imageKey: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Emerald%20Coounty/ec-front2.jpeg",
+    description: "HMDA & RERA-approved, Emerald County is a fully developed 5.20-acre venture near Thimmapur, just 2.5 km from NH-44, featuring modern amenities and clear titles.",
+    hasBadge: false,
+    priority: true
+  },
+
+   {
+    id: 6,
+    title: "Airport Drive - (Coming Soon)",
+    location: "Kothur",
+    imageKey: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Airport%20Drive/Green%20Homes%20Airport%20Drive%20Development.png",
+    description: "Airport Drive is a 40-acre GP layout in Kothur, featuring 70 exclusive plots. The venture is fully developed, with LRS paid and HMDA proceedings for individual plots approved and completed.",
+    hasBadge: false,
+    priority: true
+  },
+  
 ];
 
 const Exclusiveprojects = () => {

@@ -44,18 +44,34 @@ import ProjectAccordion from "@/components/ProjectAccordion";
 import StatisticsSection from "@/components/StatisticsSection";
 
 async function getStats() {
+  const cmsUrl = process.env.CMS_URL;
+
+  if (!cmsUrl) {
+    console.error("CMS_URL is not set. Using fallback stats.");
+    return null;
+  }
+
   try {
     const res = await fetch(
-      `${process.env.CMS_URL}/api/stats?sort=order&limit=6&depth=0`,
-      { next: { revalidate: 300 } } // refresh every 5 minutes
+      `${cmsUrl}/api/stats?sort=order&limit=10&depth=0`,
+      {
+        cache: "no-store",
+        signal: AbortSignal.timeout(5000),
+      }
     );
-    if (!res.ok) throw new Error(`CMS responded with ${res.status}`);
 
-    const { docs } = await res.json();
-    return docs.map(({ value, label }) => ({ value, label }));
+    if (!res.ok) {
+      console.error(`CMS responded with ${res.status}`);
+      return null;
+    }
+
+    const data = await res.json();
+    if (!Array.isArray(data.docs)) return null;
+
+    return data.docs.map(({ value, label }) => ({ value, label }));
   } catch (err) {
-    console.error("Failed to load stats from CMS:", err);
-    return null; // the component falls back to its built-in data
+    console.error("Failed to load stats from CMS:", err?.message ?? err);
+    return null;
   }
 }
 
