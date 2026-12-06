@@ -994,7 +994,7 @@ export default function GulmoharHomes() {
 
               <div className="grid grid-cols-2 gap-6 lg:mb-12">
                 {[
-                  { label: 'Projects', value: '08' },
+                  { label: 'Projects', value: '11' },
                   { label: 'Years of Legacy', value: '15+' },
                   { label: 'Growing Customers', value: '650+' },
                   { label: 'Satisfaction Rate', value: '100%' }
