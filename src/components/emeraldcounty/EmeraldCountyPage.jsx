@@ -4,7 +4,7 @@ import EmeraldHero from "./EmeraldHero"
 import EmeraldOverview from "./EmeraldOverview"
 import EmeraldGallery from "./EmeraldGallery"
 import EmeraldLocation from "./EmeraldLocation"
-import EmeraldPlots from "./EmeraldPlots"
+import EmeraldLayout from "./EmeraldLayout"
 import EmeraldEnquiry from "./EmeraldEnquiry"
 import EmeraldAboutFlivv from "./EmeraldAboutFlivv"
 
@@ -15,7 +15,7 @@ export default function EmeraldCountyPage() {
       <EmeraldOverview />
       <EmeraldGallery />
       <EmeraldLocation />
-      <EmeraldPlots />
+      <EmeraldLayout />
       <EmeraldEnquiry />
       <EmeraldAboutFlivv />
     </main>

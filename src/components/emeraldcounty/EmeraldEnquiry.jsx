@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from "react"
-import { hubspot, project, stats } from "./emeraldCountyData"
+import { hubspot, project } from "./emeraldCountyData"
 import { Eyebrow, Reveal, SectionTitle } from "./ui"
 
 const SCRIPT_ID = "hs-embed-21626983-na2"
@@ -53,12 +53,11 @@ export default function EmeraldEnquiry() {
           <Eyebrow light>Enquire</Eyebrow>
           <SectionTitle light>Ask about a site visit</SectionTitle>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-[#f6efe6]/75">
-            Share your details and the Flivv team will get in touch with plot availability, the plot schedule and site-visit options for {project.name}.
+            Share your details and the Flivv team will get in touch with plot details and site-visit options for {project.name}.
           </p>
           <ul className="mt-8 space-y-3 text-[#f6efe6]/85">
-            <li>• {stats[2].value} plots currently available</li>
-            <li>• HMDA LP No. {project.approvals[0].value}</li>
-            <li>• TS RERA {project.approvals[1].value}</li>
+            <li>• {project.approvals[0].key} {project.approvals[0].prefix} {project.approvals[0].value}</li>
+            <li>• TS {project.approvals[1].key} {project.approvals[1].prefix} {project.approvals[1].value}</li>
           </ul>
         </Reveal>
 

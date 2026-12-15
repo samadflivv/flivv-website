@@ -47,8 +47,8 @@ export default function EmeraldAboutFlivv() {
           <p className="max-w-md text-sm leading-relaxed text-[#2c241b]/75">
             Site visits &amp; enquiries — {flivv.office}
           </p>
-          <a href={flivv.contactUrl} className="self-start rounded-full bg-[#0b3d2e] px-8 py-4 text-xs font-semibold uppercase tracking-widest text-[#f6efe6] transition hover:bg-[#a8693c]">
-            Contact Flivv
+          <a href="#enquire" className="self-start rounded-full bg-[#0b3d2e] px-8 py-4 text-xs font-semibold uppercase tracking-widest text-[#f6efe6] transition hover:bg-[#a8693c]">
+            Enquire now
           </a>
         </Reveal>
 

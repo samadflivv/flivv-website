@@ -2,14 +2,13 @@
 
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef } from "react"
-import { images, project, stats, pricing } from "./emeraldCountyData"
+import { images, project, pricing } from "./emeraldCountyData"
 import { Img, serif } from "./ui"
 
 export default function EmeraldHero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"])
-  const available = stats.find((s) => s.label === "Available plots")
 
   return (
     <section ref={ref} className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-[#06261c] text-[#f6efe6]">
@@ -51,17 +50,51 @@ export default function EmeraldHero() {
           {project.tagline}. {project.intro}
         </motion.p>
 
+        <motion.ul
+          initial="hidden"
+          animate="show"
+          variants={{ show: { transition: { staggerChildren: 0.18, delayChildren: 0.45 } } }}
+          className="mt-8 flex flex-col gap-3 sm:flex-row"
+        >
+          {project.approvals.map((a) => (
+            <motion.li
+              key={a.key}
+              variants={{ hidden: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative overflow-hidden rounded-xl border border-[#d9b88f]/60 bg-[#06261c]/70 px-5 py-4 backdrop-blur-md"
+            >
+              <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#d9b88f]/30 to-transparent [animation:emerald-shine_4.5s_ease-in-out_infinite]" />
+              <span className="relative flex items-center gap-4">
+                {a.logoUrl ? (
+                  <Img src={a.logoUrl} alt={a.key} loading="eager" className="h-10 w-auto rounded bg-white/90 p-1" />
+                ) : (
+                  <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#d9b88f] text-[#d9b88f]">
+                    <span className="absolute inset-0 animate-ping rounded-full border border-[#d9b88f]/50" />
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  </span>
+                )}
+                <span>
+                  <span className="block text-[10px] uppercase tracking-[0.25em] text-[#d9b88f]">{a.label}</span>
+                  <span className={`${serif.className} block text-2xl text-[#f6efe6]`}>
+                    {a.prefix} {a.value}
+                  </span>
+                </span>
+              </span>
+            </motion.li>
+          ))}
+        </motion.ul>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.5 }}
+          transition={{ duration: 0.9, delay: 0.9 }}
           className="mt-8 flex flex-col gap-3 sm:flex-row"
         >
           <a href="#enquire" className="rounded-full bg-[#d9b88f] px-8 py-4 text-center text-sm font-semibold uppercase tracking-widest text-[#06261c] transition hover:bg-[#f6efe6]">
             Enquire now
           </a>
-          <a href="#plots" className="rounded-full border border-[#f6efe6]/40 px-8 py-4 text-center text-sm font-semibold uppercase tracking-widest transition hover:border-[#d9b88f] hover:text-[#d9b88f]">
-            View available plots
+          <a href="#layout" className="rounded-full border border-[#f6efe6]/40 px-8 py-4 text-center text-sm font-semibold uppercase tracking-widest transition hover:border-[#d9b88f] hover:text-[#d9b88f]">
+            View layout plan
           </a>
         </motion.div>
 
@@ -72,7 +105,7 @@ export default function EmeraldHero() {
           className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#f6efe6]/15 bg-[#f6efe6]/15 backdrop-blur-sm lg:grid-cols-4"
         >
           {[
-            { v: String(available.value), l: "Plots available" },
+            { v: "82", l: "Total plots" },
             { v: "5.20", l: "Acres gross site area" },
             { v: pricing.amount, l: pricing.unit },
             { v: "2.5 km", l: "from NH-44" },

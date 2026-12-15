@@ -8,31 +8,20 @@ const ph = (seed, w = 1600, h = 1000) => `https://picsum.photos/seed/${seed}/${w
 export const images = {
   hero: ph("emerald-hero", 2000, 1200),
   overview: ph("emerald-overview", 1200, 1500),
-  layoutPlan: ph("emerald-layout-plan", 1000, 1600), // brochure page 4 – layout master plan
-  landscapeVisual: ph("emerald-landscape", 1600, 1000), // brochure page 5 – landscaping visualization
-  locationMap: ph("emerald-location-map", 1600, 1100), // optional illustrated location map
+  // Layout plan: served from /public by default. Replace with your CDN link, e.g. "https://cdn.example.com/layout.png"
+  layoutPlan: "/emeraldcounty/layout-plan.png",
 }
 
-export const gallery = {
-  sitePhotographs: {
-    label: "Site photographs",
-    note: "Grass added digitally",
-    items: [
-      { title: "Emerald County entrance", src: ph("emerald-entrance") },
-      { title: "Plots along the internal road", src: ph("emerald-road") },
-    ],
-  },
-  greenSpaces: {
-    label: "On-site green spaces",
-    note: "Illustrative views",
-    items: [
-      { title: "Landscaped water feature", src: ph("emerald-water") },
-      { title: "Gazebo and cycling path", src: ph("emerald-gazebo") },
-      { title: "Volleyball court", src: ph("emerald-volleyball") },
-      { title: "Children’s play area", src: ph("emerald-play") },
-    ],
-  },
-}
+// Any number of items works: the gallery keeps a fixed size and the thumbnail strip scrolls.
+// `note` is the small caption under the title (optional).
+export const gallery = [
+  { title: "Emerald County entrance", note: "Site photograph · grass added digitally", src: ph("emerald-entrance") },
+  { title: "Plots along the internal road", note: "Site photograph · grass added digitally", src: ph("emerald-road") },
+  { title: "Landscaped water feature", note: "Illustrative view", src: ph("emerald-water") },
+  { title: "Gazebo and cycling path", note: "Illustrative view", src: ph("emerald-gazebo") },
+  { title: "Volleyball court", note: "Illustrative view", src: ph("emerald-volleyball") },
+  { title: "Children’s play area", note: "Illustrative view", src: ph("emerald-play") },
+]
 
 // ---------- PROJECT ----------
 export const project = {
@@ -41,20 +30,20 @@ export const project = {
   place: "Thimmapur, Hyderabad",
   tagline: "Open plotted layout near the Hyderabad–Bengaluru Highway (NH-44)",
   intro: "Open plots on Mallapur Road in the Thimmapur–Kothur area.",
+  // logoUrl is optional: paste the HMDA / TS RERA logo link (CDN) to show it in the hero badge.
   approvals: [
-    { label: "HMDA LP No.", value: "1806/2023" },
-    { label: "TS RERA", value: "P02400007365" },
+    { key: "HMDA", label: "HMDA approved layout", prefix: "LP No.", value: "1806/2023", logoUrl: "" },
+    { key: "RERA", label: "TS RERA registered", prefix: "Reg. No.", value: "P02400007365", logoUrl: "" },
   ],
   finalLayoutRef: "009330/FLT/HMDA/2393/SMD/2024",
   disclaimer:
-    "Site photographs have grass added digitally. Green-space images are illustrative views. Layout, availability and pricing are subject to change; please confirm with the Flivv sales team.",
+    "Site photographs have grass added digitally. Green-space images are illustrative views. Layout and pricing are subject to change; please confirm with the Flivv sales team.",
 }
 
 export const stats = [
   { value: 82, label: "Total plots" },
-  { value: 54, label: "Sold out" },
-  { value: 28, label: "Available plots" },
   { value: 5.2, decimals: 2, label: "Acres gross site area" },
+  { value: 2.5, decimals: 1, suffix: " km", label: "from NH-44" },
 ]
 
 export const pricing = { amount: "₹28,000", unit: "per sq yd" }
@@ -122,39 +111,6 @@ export const location = {
   ],
 }
 
-// ---------- PLOT SCHEDULE (28 available plots) ----------
-// [plotNo, areaSqYd, facing, dimensions]
-export const availablePlots = [
-  [10, 153, "West", "34 x 40.6"],
-  [11, 233, "N/West", "54.3 x 38.5"],
-  [12, 295, "S/West", "70 x 38"],
-  [13, 151.67, "West", "35 x 39"],
-  [14, 153, "West", "35 x 39.7"],
-  [15, 157, "West", "35 x 40.3"],
-  [16, 159, "West", "35 x 40.1"],
-  [17, 162, "West", "35 x 41.8"],
-  [18, 165, "West", "35 x 42.6"],
-  [19, 168, "West", "35 x 43.3"],
-  [20, 171, "West", "35 x 44"],
-  [21, 149, "West", "30 x 44.8"],
-  [49, 163.33, "West", "35 x 42"],
-  [54, 163.33, "West", "35 x 42"],
-  [59, 163.33, "West", "35 x 42"],
-  [60, 163.33, "West", "35 x 42"],
-  [61, 163.33, "West", "35 x 42"],
-  [62, 163.33, "West", "35 x 42"],
-  [63, 163.33, "West", "35 x 42"],
-  [65, 163.33, "West", "35 x 42"],
-  [66, 150.5, "West", "32.3 x 42"],
-  [67, 120, "East", "32.3 x 33.4"],
-  [68, 156, "East", "43.11 x 32.6"],
-  [69, 239, "S/East", "70 x 30.66"],
-  [72, 139, "East", "38 x 33"],
-  [73, 143, "East", "37.6 x 34.3"],
-  [74, 143, "East", "37 x 34.9"],
-  [75, 142.5, "East", "36.7 x 35"],
-].map(([plotNo, area, facing, dimensions]) => ({ plotNo, area, facing, dimensions }))
-
 // ---------- HUBSPOT (exact values from the embed code) ----------
 export const hubspot = {
   scriptSrc: "https://js-na2.hsforms.net/forms/embed/21626983.js",
@@ -184,9 +140,8 @@ export const flivv = {
     { name: "Airport Town", detail: "2 acres / 36 plots", place: "Kothur–Penjerla Road" },
     { name: "GM Garden", detail: "4,000 sq. yd. / 9+ plots", place: "Nanal Nagar" },
     { name: "Golden Park", detail: "70 acres / 41 plots", place: "Shadnagar / Farooqnagar" },
-    { name: "Emerald County", detail: "5.20 acres / 82 plots · 28 available", place: "Thimmapur", current: true },
+    { name: "Emerald County", detail: "5.20 acres / 82 plots", place: "Thimmapur", current: true },
     { name: "Airport Drive", detail: "40 acres / 70 plots", place: "" },
   ],
   office: "8-1-301, 302 & 303, West World, II Floor, B Block, Shaikpet, Hyderabad 500008",
-  contactUrl: "/contact",
 }
