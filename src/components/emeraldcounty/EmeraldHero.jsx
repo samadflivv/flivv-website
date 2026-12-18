@@ -26,8 +26,6 @@ export default function EmeraldHero() {
           className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.3em] text-[#d9b88f]"
         >
           <span>Marketed by {project.marketedBy}</span>
-          <span className="hidden h-px w-8 bg-[#d9b88f]/60 sm:block" />
-          <span>{project.place}</span>
         </motion.p>
 
         <motion.h1

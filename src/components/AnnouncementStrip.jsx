@@ -26,7 +26,7 @@ import { ArrowRight, X } from "lucide-react";
  */
 
 const STRIP_TEXT =
-  "We're hosting our First Sales Meet at Golden Park on 13th Dec 2026, Sunday. Get ready to unlock great deals \u2014 Book your visit now!";
+  "We're hosting our First Sales Meet at Airport Drive on 20th Dec 2026, Sunday. Get ready to unlock great deals \u2014 Book your visit now!";
 const CTA_LABEL = "RSVP Now";
 const MODAL_TITLE = "Book your site visit";
 

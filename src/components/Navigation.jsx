@@ -10,6 +10,7 @@ const projectsData = {
     title: 'Current Projects',
     projects: [
       { name: 'GM Garden', href: '/gm-garden' },
+      { name: 'Emerald County', href: '/emeraldcounty' },
       { name: 'Gulmohar Homes', href: '/gulmoharhomes' },
       { name: 'Gulmohar Villas', href: '/gulmoharvillas' },
     ]

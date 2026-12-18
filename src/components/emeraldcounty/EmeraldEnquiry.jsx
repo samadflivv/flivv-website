@@ -50,7 +50,6 @@ export default function EmeraldEnquiry() {
       <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[#0a5c36]/40 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
         <Reveal>
-          <Eyebrow light>Enquire</Eyebrow>
           <SectionTitle light>Ask about a site visit</SectionTitle>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-[#f6efe6]/75">
             Share your details and the Flivv team will get in touch with plot details and site-visit options for {project.name}.

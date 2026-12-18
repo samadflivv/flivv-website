@@ -36,7 +36,6 @@ export default function EmeraldOverview() {
 
         <div className="lg:col-span-7 lg:pt-6">
           <Reveal>
-            <Eyebrow>The development</Eyebrow>
             <SectionTitle>The Emerald County layout</SectionTitle>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#2c241b]/80">{project.intro}</p>
           </Reveal>

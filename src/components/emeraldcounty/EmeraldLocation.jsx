@@ -8,7 +8,6 @@ export default function EmeraldLocation() {
     <section id="location" className="scroll-mt-4 bg-[#eadfd0] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
-          <Eyebrow>Location</Eyebrow>
           <SectionTitle>{location.heading}</SectionTitle>
           <p className="mt-4 text-lg text-[#2c241b]/75">{location.road}</p>
         </Reveal>

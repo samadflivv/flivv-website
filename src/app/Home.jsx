@@ -80,7 +80,7 @@ export default async function Home() {
 
   return (
     <main>
-      {/* <AnnouncementStrip /> */}
+      <AnnouncementStrip />
       <Navigation />
       <Herosection />
       <Aboutsection />

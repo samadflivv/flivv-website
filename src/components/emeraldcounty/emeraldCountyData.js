@@ -6,21 +6,34 @@
 const ph = (seed, w = 1600, h = 1000) => `https://picsum.photos/seed/${seed}/${w}/${h}`
 
 export const images = {
-  hero: ph("emerald-hero", 2000, 1200),
-  overview: ph("emerald-overview", 1200, 1500),
-  // Layout plan: served from /public by default. Replace with your CDN link, e.g. "https://cdn.example.com/layout.png"
+  hero: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Emerald%20Coounty/ec-hero.jpeg",
+  overview: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Emerald%20Coounty/ec-front2.jpeg",
   layoutPlan: "/emeraldcounty/layout-plan.png",
+}
+
+// ---------- VIDEO (full-viewport section, replaces gallery for now) ----------
+// src: video URL (mp4 recommended). mobileSrc: optional portrait/vertical cut used on phones.
+// poster: optional image shown before the video loads. Leave src empty to hide the section in production.
+export const video = {
+  src: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Emerald%20Coounty/Emerald_County_final.mp4",
+  mobileSrc: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Emerald%20Coounty/Emerald_County_final.mp4",
+  poster: "",
+  eyebrow: "",
+  title: "",
 }
 
 // Any number of items works: the gallery keeps a fixed size and the thumbnail strip scrolls.
 // `note` is the small caption under the title (optional).
 export const gallery = [
-  { title: "Emerald County entrance", note: "Site photograph · grass added digitally", src: ph("emerald-entrance") },
-  { title: "Plots along the internal road", note: "Site photograph · grass added digitally", src: ph("emerald-road") },
-  { title: "Landscaped water feature", note: "Illustrative view", src: ph("emerald-water") },
-  { title: "Gazebo and cycling path", note: "Illustrative view", src: ph("emerald-gazebo") },
-  { title: "Volleyball court", note: "Illustrative view", src: ph("emerald-volleyball") },
-  { title: "Children’s play area", note: "Illustrative view", src: ph("emerald-play") },
+  { src: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Emerald%20Coounty/EC-front1.jpg" },
+  { src: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Emerald%20Coounty/f_0160.jpg" },
+  { src: "" },
+  { src: "" },
+  { src: "" },
+  { src: "" },
+  { src: "" },
+  { src: "" },
+  { src: "" },
 ]
 
 // ---------- PROJECT ----------

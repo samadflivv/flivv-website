@@ -30,7 +30,7 @@ const PopupModal = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center sm:pt-25 justify-center bg-black/50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-100 flex items-center sm:pt-25 justify-center bg-black/50 backdrop-blur-sm">
       <div className="relative bg-white backdrop-blur-xl border border-white/30 rounded-2xl shadow-xl flex flex-col md:flex-row w-[95%] max-w-5xl text-white overflow-hidden">
         {/* Close Button */}
         <button
@@ -52,7 +52,7 @@ const PopupModal = () => {
         {/* Right HubSpot Form (non-glass background) */}
         <div className="w-full md:w-1/2  md:p-6 flex flex-col justify-center">
           <h2 className="text-2xl font-bold mb-3 text-black pt-6 pl-6 sm:p-0">Get in touch with us!</h2>
-          <p className="sm:mb-4 text-sm text-black/80 pl-6 sm:p-0">Help us understand your investment preferences better so we assist you accordingly.</p>
+          {/* <p className="sm:mb-4 text-sm text-black/80 pl-6 sm:p-0">Help us understand your investment preferences better so we assist you accordingly.</p> */}
 
           <div className="bg-white text-black rounded-md sm:shadow-lg">
             <div
