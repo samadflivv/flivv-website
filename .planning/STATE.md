@@ -64,7 +64,13 @@ None yet.
 - [P2]: Verify real Google Sheets tab names before "correcting" the `Gumohar_Villas` typo — a data question, not a code question
 - [P4]: Confirm the AWS account can host an OIDC identity provider for CI; fallback = scoped access keys in GitHub secrets
 
-## Session Continuity
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 1 | Annual Events media gallery page | 2026-12-18 | 3bf03ac | [261218-pwq-build-annual-events-media-gallery-page-w](./quick/261218-pwq-build-annual-events-media-gallery-page-w/) |
+
+Last activity: 2026-12-18 — Completed quick task 261218-pwq: Annual Events media gallery page
 
 Last session: 2026-08-01
 Stopped at: Roadmap created (ROADMAP.md, STATE.md, REQUIREMENTS.md traceability updated)
