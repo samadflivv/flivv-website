@@ -45,6 +45,13 @@ const eventsData = {
       { name: 'KSA', href: '/flivvksaevent' },
       { name: 'Bahrain', href: '/flivvbahrainvisit' }
     ]
+  },
+  annualEvents: {
+    title: 'Annual Events',
+    href: '/annual-events',
+    items: [
+      { name: 'Annual Events Gallery', href: '/annual-events' }
+    ]
   }
 };
 

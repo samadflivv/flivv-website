@@ -1,0 +1,13 @@
+import { FlatCompat } from "@eslint/eslintrc";
+import { defineConfig } from "eslint/config";
+
+const compat = new FlatCompat({
+  baseDirectory: import.meta.dirname,
+});
+
+export default defineConfig([
+  ...compat.extends("next/core-web-vitals"),
+  {
+    ignores: [".next/**", "out/**", "node_modules/**"],
+  },
+]);
