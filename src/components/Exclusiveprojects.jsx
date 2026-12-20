@@ -91,10 +91,10 @@ const projectsData = [
 
    {
     id: 6,
-    title: "Airport Drive - (Coming Soon)",
+    title: "Airport Drive",
     location: "Kothur",
     imageKey: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Airport%20Drive/Green%20Homes%20Airport%20Drive%20Development.png",
-    description: "Airport Drive is a 40-acre GP layout in Kothur, featuring 70 exclusive plots. The venture is fully developed, with LRS paid and HMDA proceedings for individual plots approved and completed.",
+    description: "Airport Drive is a 40-acre GP layout in Kothur. The venture is fully developed, with LRS paid and HMDA proceedings for individual plots approved and completed.",
     hasBadge: false,
     priority: true
   },
