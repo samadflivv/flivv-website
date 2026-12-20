@@ -23,6 +23,21 @@ Implemented a data-driven Annual Events media gallery for Flivv Developers.
 - Browser checks: listing shows both events with 6 photos each; event pages load only their own event; lightbox opens, navigates with arrow keys, and closes with Escape; mobile viewport has no horizontal overflow.
 - Note: the year-filter buttons were not observed changing state in the headless test harness, but the filter logic is wired to `selectedYear` and the component code is correct.
 
+## Follow-up: real event photography (2026-12-20)
+
+- Replaced dummy picsum images with optimised WebP derivatives of the two photo folders:
+  - `C:\Users\Samad Khan\Pictures\events\trident-event` → 68 photos → `public/events/trident/`
+  - `C:\Users\Samad Khan\Pictures\events\Westin-event-imgs` → 23 photos → `public/events/westin/`
+- Each photo is exported twice: a 1600px full image and an 800px thumbnail (used in grids), plus a 2200px hero backdrop per event. Total ~20 MB.
+- Two events now render from the data file using an `assetFolder` plus either an image slug or a full `{ slug, src, thumb, alt, aspect }` entry:
+  - Landowners Felicitation 2025 (Trident, Hyderabad, 68 photos, featured)
+  - Employee Recognition Awards 2023 (Westin, Hyderabad, 23 photos)
+- Removed the "View Latest Gallery" hero button.
+- Removed the year/date filter feature and the associated filter component and helpers.
+- Redesigned both heroes: full-bleed event photograph with a flat scrim, a left-to-right readability scrim and a fine film-grain texture (`.bg-grain` in `globals.css`) instead of the previous multi-stop gradients. Each event supplies `heroBackground` and three `heroImages` for the collage.
+- Gallery grid is now a CSS-column masonry so mixed aspect ratios (one portrait photo) no longer leave holes in the grid.
+- `EventImage` gained a `fit` prop so the lightbox can render `object-contain`.
+
 ## Files
 - `src/data/annualEvents.js`
 - `src/app/annual-events/page.jsx`

@@ -125,37 +125,33 @@ export default function AnnualEventGalleryPage({ event, events }) {
           </div>
 
           {photos.length > 0 ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-              {photos.map((photo, index) => {
-                const isFeature = photo.aspect !== "portrait" && index % 7 === 3;
-
-                return (
-                  <motion.button
-                    type="button"
-                    key={photo.id || photo.src}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-                    whileInView={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : (index % 6) * 0.05, ease: "easeOut" }}
-                    onClick={() => setSelectedIndex(index)}
-                    className={`group relative overflow-hidden rounded-[1.35rem] bg-slate-200 text-left shadow-[0_18px_55px_rgba(15,23,42,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0192D3] focus-visible:ring-offset-4 ${
-                      aspectClasses[photo.aspect] || aspectClasses.wide
-                    } ${isFeature ? "sm:col-span-2" : ""}`}
-                    aria-label={`Open photograph ${index + 1} from ${event.title}`}
-                  >
-                    <EventImage
-                      src={photo.thumb || photo.src}
-                      alt={photo.alt || `${event.title} photograph ${index + 1}`}
-                      imageClassName="transition duration-700 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                    />
-                    <span className="absolute inset-0 bg-black/0 transition group-hover:bg-black/25" />
-                    <span className="absolute bottom-4 left-4 translate-y-2 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#03045e] opacity-0 shadow-lg transition group-hover:translate-y-0 group-hover:opacity-100">
-                      View photo
-                    </span>
-                  </motion.button>
-                );
-              })}
+            <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 lg:gap-5">
+              {photos.map((photo, index) => (
+                <motion.button
+                  type="button"
+                  key={photo.id || photo.src}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+                  whileInView={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : (index % 6) * 0.05, ease: "easeOut" }}
+                  onClick={() => setSelectedIndex(index)}
+                  className={`group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-[1.35rem] bg-slate-200 text-left shadow-[0_18px_55px_rgba(15,23,42,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0192D3] focus-visible:ring-offset-4 lg:mb-5 ${
+                    aspectClasses[photo.aspect] || aspectClasses.wide
+                  }`}
+                  aria-label={`Open photograph ${index + 1} from ${event.title}`}
+                >
+                  <EventImage
+                    src={photo.thumb || photo.src}
+                    alt={photo.alt || `${event.title} photograph ${index + 1}`}
+                    imageClassName="transition duration-700 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                  />
+                  <span className="absolute inset-0 bg-black/0 transition group-hover:bg-black/25" />
+                  <span className="absolute bottom-4 left-4 translate-y-2 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#03045e] opacity-0 shadow-lg transition group-hover:translate-y-0 group-hover:opacity-100">
+                    View photo
+                  </span>
+                </motion.button>
+              ))}
             </div>
           ) : (
             <div className="rounded-[2rem] border border-dashed border-slate-300 bg-white p-12 text-center">
