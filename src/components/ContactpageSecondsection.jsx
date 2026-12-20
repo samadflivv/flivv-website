@@ -42,8 +42,8 @@ const ContactpageSecondsection = () => {
     {
       country: "Airport Drive",
       city: "Kothur",
-      address: "Airport Drive is a 40-acre GP layout in Kothur, featuring 70 exclusive plots. The venture is fully developed, with LRS paid and HMDA proceedings for individual plots approved and completed",
-      status: "coming-soon"
+      address: "Airport Drive is a 40-acre GP layout in Kothur. The venture is fully developed, with LRS paid and HMDA proceedings for individual plots approved and completed",
+      status: "active"
     },
 
     {
