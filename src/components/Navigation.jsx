@@ -46,13 +46,13 @@ const eventsData = {
       { name: 'Bahrain', href: '/flivvbahrainvisit' }
     ]
   },
-  // annualEvents: {
-  //   title: 'Annual Events',
-  //   href: '/annual-events',
-  //   items: [
-  //     { name: 'Annual Events Gallery', href: '/annual-events' }
-  //   ]
-  // }
+  annualEvents: {
+    title: 'Annual Events',
+    href: '/annual-events',
+    items: [
+      { name: 'Annual Events Gallery', href: '/annual-events' }
+    ]
+  }
 };
 
 export default function Navigation() {
