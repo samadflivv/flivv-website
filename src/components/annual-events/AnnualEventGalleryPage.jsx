@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Images, MapPin } from "lucide-react";
-import { getAnnualEventHeroImages, getAnnualEventImageCount } from "@/data/annualEvents";
+import { ArrowLeft, ArrowRight, CalendarDays, Images, MapPin } from "lucide-react";
+import { getAnnualEventHeroImages } from "@/data/annualEvents";
 import AnnualEventLightbox from "./AnnualEventLightbox";
 import EventImage from "./EventImage";
 
@@ -66,9 +66,8 @@ export default function AnnualEventGalleryPage({ event, events }) {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3 text-sm text-white/80">
-              <MetaPill icon={<Images size={16} aria-hidden="true" />} label={`${getAnnualEventImageCount(event)} photographs`} />
               {event.location && <MetaPill icon={<MapPin size={16} aria-hidden="true" />} label={event.location} />}
-              <MetaPill icon={<ArrowRight size={16} aria-hidden="true" />} label={String(event.year)} />
+              <MetaPill icon={<CalendarDays size={16} aria-hidden="true" />} label={String(event.year)} />
             </div>
           </motion.div>
 

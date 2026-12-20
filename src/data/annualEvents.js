@@ -48,17 +48,17 @@ const tridentHeroImages = [
   {
     src: `${eventBase}/trident/trident-6f7a0485.webp`,
     thumb: `${eventBase}/trident/trident-6f7a0485-thumb.webp`,
-    alt: "Managing Director addressing the annual meet at Trident, Hyderabad",
+    alt: "Managing Director addressing the Flivv annual event in Hyderabad",
   },
   {
-    src: `${eventBase}/trident/trident-6f7a0814.webp`,
-    thumb: `${eventBase}/trident/trident-6f7a0814-thumb.webp`,
-    alt: "Guests and landowners gathered for the felicitation evening",
+    src: `${eventBase}/trident/trident-6f7a0566.webp`,
+    thumb: `${eventBase}/trident/trident-6f7a0566-thumb.webp`,
+    alt: "Award felicitation moment on stage at the Flivv annual event",
   },
   {
-    src: `${eventBase}/trident/trident-6f7a1009.webp`,
-    thumb: `${eventBase}/trident/trident-6f7a1009-thumb.webp`,
-    alt: "Team members celebrating during the landowners felicitation",
+    src: `${eventBase}/trident/trident-dsc00847.webp`,
+    thumb: `${eventBase}/trident/trident-dsc00847-thumb.webp`,
+    alt: "Brochure launch on stage at the Flivv annual event",
   },
 ];
 
@@ -74,7 +74,7 @@ const westinGallerySlugs = [
   {
     slug: "hyderabad2023-7646",
     aspect: "portrait",
-    alt: "Award handover at the Employee Recognition Awards 2023",
+    alt: "Award handover at the Flivv Annual Event 2023",
   },
 ];
 
@@ -82,17 +82,17 @@ const westinHeroImages = [
   {
     src: `${eventBase}/westin/westin-hyderabad2023-7404.webp`,
     thumb: `${eventBase}/westin/westin-hyderabad2023-7404-thumb.webp`,
-    alt: "Managing Director addressing the team at the Employee Recognition Awards 2023",
+    alt: "Managing Director addressing the team at the Flivv annual event 2023",
   },
   {
-    src: `${eventBase}/westin/westin-hyderabad2023-7504.webp`,
-    thumb: `${eventBase}/westin/westin-hyderabad2023-7504-thumb.webp`,
-    alt: "Team members at the Employee Recognition Awards 2023 in Westin, Hyderabad",
+    src: `${eventBase}/westin/westin-hyderabad2023-7417.webp`,
+    thumb: `${eventBase}/westin/westin-hyderabad2023-7417-thumb.webp`,
+    alt: "Team members at the Flivv annual event 2023 in Hyderabad",
   },
   {
     src: `${eventBase}/westin/westin-hyderabad2023-7646.webp`,
     thumb: `${eventBase}/westin/westin-hyderabad2023-7646-thumb.webp`,
-    alt: "Recognising a team member at the Employee Recognition Awards 2023",
+    alt: "Recognising a team member at the Flivv annual event 2023",
   },
 ];
 
@@ -102,37 +102,37 @@ const annualEvents = [
   {
     id: "landowners-felicitation-2025",
     slug: "landowners-felicitation-2025",
-    title: "Landowners Felicitation 2025",
+    title: "Flivv Annual Event 2025",
     year: 2025,
     location: "Trident, Hyderabad",
     description: "An evening of recognition, milestones and celebration with our landowners, partners and team.",
     introduction:
-      "Highlights from the Landowners Felicitation and annual meet at Trident, Hyderabad — a celebration of the people who build Flivv with us.",
+      "Highlights from our annual event at Trident, Hyderabad — a celebration with the landowners, partners and team who build Flivv with us.",
     featured: true,
     assetFolder: "trident",
     coverImage: `${eventBase}/trident/trident-6f7a0814.webp`,
     coverThumb: `${eventBase}/trident/trident-6f7a0814-thumb.webp`,
-    coverAlt: "Guests and landowners at the Landowners Felicitation 2025, Trident, Hyderabad",
+    coverAlt: "Guests and landowners at the Flivv Annual Event 2025, Trident, Hyderabad",
     heroBackground: `${eventBase}/trident/trident-hero-bg.webp`,
     heroImages: tridentHeroImages,
-    images: buildGallery("trident", tridentGallerySlugs, "Landowners Felicitation 2025 at Trident, Hyderabad"),
+    images: buildGallery("trident", tridentGallerySlugs, "Flivv Annual Event 2025 at Trident, Hyderabad"),
   },
   {
     id: "employee-recognition-awards-2023",
     slug: "employee-recognition-awards-2023",
-    title: "Employee Recognition Awards 2023",
+    title: "Flivv Annual Event 2023",
     year: 2023,
     location: "Westin, Hyderabad",
     description: "Celebrating the milestones, service and standout contributions of the Flivv Developers team.",
     introduction:
-      "Moments from the Employee Recognition and Appreciation Awards at Westin, Hyderabad — honouring the team behind every Flivv milestone.",
+      "Moments from our annual event at Westin, Hyderabad — honouring the team behind every Flivv milestone.",
     assetFolder: "westin",
     coverImage: `${eventBase}/westin/westin-hyderabad2023-7504.webp`,
     coverThumb: `${eventBase}/westin/westin-hyderabad2023-7504-thumb.webp`,
-    coverAlt: "Team gathered for the Employee Recognition Awards 2023, Westin, Hyderabad",
+    coverAlt: "Team gathered for the Flivv Annual Event 2023, Westin, Hyderabad",
     heroBackground: `${eventBase}/westin/westin-hero-bg.webp`,
     heroImages: westinHeroImages,
-    images: buildGallery("westin", westinGallerySlugs, "Employee Recognition Awards 2023 at Westin, Hyderabad"),
+    images: buildGallery("westin", westinGallerySlugs, "Flivv Annual Event 2023 at Westin, Hyderabad"),
   },
 ];
 

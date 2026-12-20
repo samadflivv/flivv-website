@@ -123,9 +123,6 @@ export default function AnnualEventLightbox({ images, currentIndex, onClose, onC
                 priority
               />
             </div>
-            <p className="max-w-3xl text-center text-sm leading-6 text-white/70">
-              {currentImage.alt || `${eventTitle} photograph ${currentIndex + 1}`}
-            </p>
 
             {hasManyImages && (
               <div className="flex gap-3 md:hidden">

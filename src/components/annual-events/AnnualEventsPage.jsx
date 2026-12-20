@@ -10,8 +10,6 @@ export default function AnnualEventsPage({ events }) {
   const shouldReduceMotion = useReducedMotion();
 
   const featuredEvent = events.find((event) => event.featured) || events[0];
-  const latestYear = events[0]?.year;
-  const totalPhotos = events.reduce((count, event) => count + getAnnualEventImageCount(event), 0);
   const heroImages = featuredEvent ? getAnnualEventHeroImages(featuredEvent) : [];
   const heroBackground = featuredEvent?.heroBackground || featuredEvent?.coverImage;
 
@@ -54,12 +52,6 @@ export default function AnnualEventsPage({ events }) {
               A collection of memorable moments, celebrations and experiences from Flivv Developers&apos; annual events.
             </p>
 
-            <div className="mt-8 grid max-w-xl grid-cols-3 gap-3 sm:gap-4">
-              <StatCard value={events.length} label="Events" />
-              <StatCard value={totalPhotos} label="Photos" />
-              <StatCard value={latestYear || "—"} label="Latest" />
-            </div>
-
             <div className="mt-9">
               <a
                 href="#event-collection"
@@ -87,10 +79,6 @@ export default function AnnualEventsPage({ events }) {
                   priority
                   sizes="(max-width: 1024px) 90vw, 45vw"
                 />
-                <div className="absolute inset-x-2 bottom-2 rounded-b-[1.5rem] bg-black/45 p-6 backdrop-blur-sm">
-                  <p className="text-sm uppercase tracking-[0.22em] text-white/65">Featured</p>
-                  <h2 className="mt-1 text-2xl font-semibold">{featuredEvent.title}</h2>
-                </div>
               </div>
               <div className="absolute right-0 top-0 h-44 w-44 overflow-hidden rounded-[1.75rem] border border-white/15 bg-white/10 p-2 shadow-xl backdrop-blur sm:h-56 sm:w-56">
                 <EventImage
@@ -117,21 +105,14 @@ export default function AnnualEventsPage({ events }) {
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[#0192D3]">Annual Events</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-5xl">
-                Browse by event
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-slate-950 sm:text-5xl">
+                Annual Events
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
-                Each event keeps its own gallery, so new annual events can be added by updating the central event data file.
-              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-sm font-medium text-slate-500 lg:justify-end">
               <span className="rounded-full border border-slate-200 bg-white px-4 py-2">
                 {events.length} events
-              </span>
-              <span className="rounded-full border border-slate-200 bg-white px-4 py-2">
-                {totalPhotos} photographs
               </span>
             </div>
           </div>
@@ -149,15 +130,6 @@ export default function AnnualEventsPage({ events }) {
           )}
         </div>
       </section>
-    </div>
-  );
-}
-
-function StatCard({ value, label }) {
-  return (
-    <div className="rounded-2xl border border-white/10 bg-white/10 px-4 py-4 backdrop-blur">
-      <div className="text-2xl font-semibold sm:text-3xl">{value}</div>
-      <div className="mt-1 text-xs font-medium uppercase tracking-[0.2em] text-white/55">{label}</div>
     </div>
   );
 }

@@ -5,7 +5,6 @@ import Navigation from "@/components/Navigation";
 import annualEvents, {
   formatAnnualEventDate,
   getAnnualEventBySlug,
-  getAnnualEventImageCount,
   getAnnualEvents,
 } from "@/data/annualEvents";
 
@@ -24,13 +23,12 @@ export async function generateMetadata({ params }) {
   }
 
   const date = formatAnnualEventDate(event.date);
-  const photoCount = getAnnualEventImageCount(event);
 
   return {
     title: `${event.title} Gallery | Flivv Developers`,
     description: `${event.description} ${date ? `Held on ${date}` : ""}${
       event.location ? ` in ${event.location}` : ""
-    }. Browse ${photoCount} event photographs.`,
+    }. Browse the event photographs.`,
     openGraph: {
       title: `${event.title} Gallery | Flivv Developers`,
       description: event.description,
