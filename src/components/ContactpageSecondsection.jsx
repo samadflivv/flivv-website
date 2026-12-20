@@ -30,19 +30,20 @@ const ContactpageSecondsection = () => {
       address: "HMDA & RERA-approved, Emerald County is a fully developed 5.20-acre venture near Thimmapur, just 2.5 km from NH-44, featuring modern amenities and clear titles",
       status: "active"
     },
+
+    {
+      country: "Airport Drive",
+      city: "Kothur",
+      address: "Airport Drive is a 40-acre GP layout in Kothur. The venture is fully developed, with LRS paid and HMDA proceedings for individual plots approved and completed",
+      status: "active"
+    },
+
+    
 {
       country: "Gulmohar Villas",
       city: "Shadnagar",
       address: "Our first-ever HMDA-approved 22-acre villa plot project in Nagulapally, Shadnagar, designed to enhance community living",
       link: "/gulmoharvillas",
-      status: "active"
-    },
-
-    
-    {
-      country: "Airport Drive",
-      city: "Kothur",
-      address: "Airport Drive is a 40-acre GP layout in Kothur. The venture is fully developed, with LRS paid and HMDA proceedings for individual plots approved and completed",
       status: "active"
     },
 
