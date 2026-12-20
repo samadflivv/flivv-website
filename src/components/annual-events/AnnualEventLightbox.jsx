@@ -118,7 +118,7 @@ export default function AnnualEventLightbox({ images, currentIndex, onClose, onC
                 src={currentImage.src || currentImage}
                 alt={currentImage.alt || `${eventTitle} photograph ${currentIndex + 1}`}
                 className="rounded-2xl"
-                imageClassName="object-contain"
+                fit="contain"
                 sizes="100vw"
                 priority
               />

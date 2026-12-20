@@ -11,6 +11,7 @@ export default function EventImage({
   imageClassName = "",
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
   priority = false,
+  fit = "cover",
 }) {
   const [hasError, setHasError] = useState(!src);
 
@@ -40,7 +41,7 @@ export default function EventImage({
         fill
         priority={priority}
         sizes={sizes}
-        className={`object-cover ${imageClassName}`}
+        className={`${fit === "contain" ? "object-contain" : "object-cover"} ${imageClassName}`}
         onError={() => setHasError(true)}
         unoptimized
       />
