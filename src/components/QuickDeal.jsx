@@ -29,52 +29,52 @@ const DEALS = [
   //   mapEmbedUrl:
   //     "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2048.5261487305042!2d78.16350566101266!3d16.999482906602857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDU5JzU1LjciTiA3OMKwMDknNTAuMyJF!5e1!3m2!1sen!2sin!4v1787646320051!5m2!1sen!2sin",
   // },
-  {
-    id: "airport-town-1041",
-    projectName: "Airport Town",
-    dealTitle: "Airport Town - Phase 1",
-    // soldOut: true,
-    description:
-      "One of our most strategically located projects, just 2 km from Bangalore Highway (NH-44) in the R1 zone, GP layout. Location is close to Kothur town and everyday essentials — built for both ready-to-construct homes and long-term investment.",
-    availablePlot: { plotNumber: "Plot No. 8", area: "1,041 Sq. Yd." },
-    locationHighlights: [
-      "19 km from RGIA",
-      "28 km from Aramghar",
-      "2 km from NH-44",
-      "2 km from Kothur Town",
-    ],
-    projectHighlights: [
-      "30 ft. Internal Roads",
-      "Electricity",
-      "Two way access",
-      "Beside the Park",
-    ],
-    mapEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2898.2464749529777!2d78.30717967360594!3d17.135157782426727!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcbb7f7006692b9%3A0x5e37cade14009966!2sAirport%20Town!5e1!3m2!1sen!2sin!4v1792490517095!5m2!1sen!2sin",
-  },
-   {
-    id: "airport-town-1041",
-    projectName: "Airport Town",
-    dealTitle: "Airport Town - Phase 2",
-    // soldOut: true,
-    description:
-      "One of our most strategically located projects, just 2 km from Bangalore Highway (NH-44) in the R1 zone, GP layout. Location is close to Kothur town and everyday essentials — built for both ready-to-construct homes and long-term investment.",
-    availablePlot: { plotNumber: "Plot No. 8", area: "1,041 Sq. Yd." },
-    locationHighlights: [
-      "19 km from RGIA",
-      "28 km from Aramghar",
-      "2 km from NH-44",
-      "2 km from Kothur Town",
-    ],
-    projectHighlights: [
-      "30 ft. Internal Roads",
-      "Electricity",
-      "Two way access",
-      "Beside the Park",
-    ],
-    mapEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4100.820399011999!2d78.30096817515906!3d17.127866683715762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTfCsDA3JzQwLjMiTiA3OMKwMTgnMTIuOCJF!5e1!3m2!1sen!2sin!4v1792489126872!5m2!1sen!2sin",
-  },
+  // {
+  //   id: "airport-town-1041",
+  //   projectName: "Airport Town",
+  //   dealTitle: "Airport Town - Phase 1",
+  //   // soldOut: true,
+  //   description:
+  //     "One of our most strategically located projects, just 2 km from Bangalore Highway (NH-44) in the R1 zone, GP layout. Location is close to Kothur town and everyday essentials — built for both ready-to-construct homes and long-term investment.",
+  //   availablePlot: { plotNumber: "Plot No. 8", area: "1,041 Sq. Yd." },
+  //   locationHighlights: [
+  //     "19 km from RGIA",
+  //     "28 km from Aramghar",
+  //     "2 km from NH-44",
+  //     "2 km from Kothur Town",
+  //   ],
+  //   projectHighlights: [
+  //     "30 ft. Internal Roads",
+  //     "Electricity",
+  //     "Two way access",
+  //     "Beside the Park",
+  //   ],
+  //   mapEmbedUrl:
+  //     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2898.2464749529777!2d78.30717967360594!3d17.135157782426727!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcbb7f7006692b9%3A0x5e37cade14009966!2sAirport%20Town!5e1!3m2!1sen!2sin!4v1792490517095!5m2!1sen!2sin",
+  // },
+  //  {
+  //   id: "airport-town-1041",
+  //   projectName: "Airport Town",
+  //   dealTitle: "Airport Town - Phase 2",
+  //   // soldOut: true,
+  //   description:
+  //     "One of our most strategically located projects, just 2 km from Bangalore Highway (NH-44) in the R1 zone, GP layout. Location is close to Kothur town and everyday essentials — built for both ready-to-construct homes and long-term investment.",
+  //   availablePlot: { plotNumber: "Plot No. 8", area: "1,041 Sq. Yd." },
+  //   locationHighlights: [
+  //     "19 km from RGIA",
+  //     "28 km from Aramghar",
+  //     "2 km from NH-44",
+  //     "2 km from Kothur Town",
+  //   ],
+  //   projectHighlights: [
+  //     "30 ft. Internal Roads",
+  //     "Electricity",
+  //     "Two way access",
+  //     "Beside the Park",
+  //   ],
+  //   mapEmbedUrl:
+  //     "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4100.820399011999!2d78.30096817515906!3d17.127866683715762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTfCsDA3JzQwLjMiTiA3OMKwMTgnMTIuOCJF!5e1!3m2!1sen!2sin!4v1792489126872!5m2!1sen!2sin",
+  // },
   {
     id: "jalpally",
     projectName: "Jalpally",
