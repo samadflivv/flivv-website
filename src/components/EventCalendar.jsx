@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import { ChevronLeft, ChevronRight, Search, Plus, Calendar as CalendarIcon, MapPin, Clock, Users, ExternalLink, X, Edit, Trash2, Copy } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, Plus, Calendar as CalendarIcon, CalendarCheck, MapPin, Clock, Users, ExternalLink, X, Edit, Trash2, Copy } from 'lucide-react';
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, parseISO, isToday, addMonths, subMonths, startOfWeek, endOfWeek, isPast } from 'date-fns';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import EventRsvpModal from '@/components/EventRsvpModal';
+import { getRsvpEventValue, opensRsvpPopup } from '@/lib/eventRsvp';
 
 // API base URL
 const API_BASE = '/api/events';
@@ -23,6 +25,7 @@ export default function EventCalendar({ enableAdmin = true }) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedCountry, setSelectedCountry] = useState(null);
+  const [rsvpEvent, setRsvpEvent] = useState(null);
 
   // Country mapping for display names
   const countryMapping = {
@@ -241,6 +244,21 @@ export default function EventCalendar({ enableAdmin = true }) {
     setEditingEvent(event);
     setIsEditEventModalOpen(true);
   }, []);
+
+  // RSVP: events using the shared HubSpot form open the popup; bespoke
+  // registration pages (e.g. /flivvqatarevent) keep opening as before.
+  const handleRegisterEvent = useCallback((event) => {
+    if (!event) return;
+    if (opensRsvpPopup(event)) {
+      setRsvpEvent(event);
+      return;
+    }
+    if (event.rsvpUrl) {
+      window.open(event.rsvpUrl, '_blank', 'noopener,noreferrer');
+    }
+  }, []);
+
+  const closeRsvpModal = useCallback(() => setRsvpEvent(null), []);
 
   // Dynamic page title with proper formatting
   const pageTitle = useMemo(() => {
@@ -471,6 +489,7 @@ export default function EventCalendar({ enableAdmin = true }) {
                       key={event.id}
                       event={event}
                       enableAdmin={enableAdmin}
+                      onRegister={() => handleRegisterEvent(event)}
                       onEdit={() => handleEditClick(event)}
                       onDelete={() => handleDeleteEvent(event.id)}
                       onDuplicate={() => handleDuplicateEvent(event)}
@@ -482,6 +501,11 @@ export default function EventCalendar({ enableAdmin = true }) {
           </div>
         </div>
       </div>
+
+      {/* RSVP Popup (embedded form, selected event pinned automatically) */}
+      {rsvpEvent && (
+        <EventRsvpModal event={rsvpEvent} onClose={closeRsvpModal} />
+      )}
 
       {/* Add Event Modal */}
       {isAddEventModalOpen && (
@@ -518,7 +542,7 @@ export default function EventCalendar({ enableAdmin = true }) {
 }
 
 // Event Card Component
-function EventCard({ event, enableAdmin, onEdit, onDelete, onDuplicate }) {
+function EventCard({ event, onRegister, onEdit, onDuplicate, onDelete, enableAdmin }) {
   let eventDate;
   let eventEnd = null;
   
@@ -543,14 +567,20 @@ function EventCard({ event, enableAdmin, onEdit, onDelete, onDuplicate }) {
     return colors[type] || colors.Other;
   };
 
-  const handleRedirect = (url) => {
-    if (url) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-  };
-
   return (
-    <div className={`border-l-4 ${getTypeColor(event.type)} bg-white p-6 hover:bg-gray-50 transition-colors`}>
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={onRegister}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onRegister();
+        }
+      }}
+      aria-label={`Register for ${event.title}`}
+      className={`border-l-4 ${getTypeColor(event.type)} bg-white p-6 hover:bg-gray-50 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#ff002b]`}
+    >
       <div className="flex flex-col lg:flex-row lg:items-start gap-6">
         {/* Date Badge */}
         <div className="flex-shrink-0">
@@ -580,22 +610,22 @@ function EventCard({ event, enableAdmin, onEdit, onDelete, onDuplicate }) {
             {enableAdmin && (
               <div className="flex items-center gap-2">
                 <button
-                  onClick={onDuplicate}
-                  className="p-1.5 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                  onClick={(e) => { e.stopPropagation(); onDuplicate(); }}
+                  className="p-1.5 text-gray-500 hover:text-green-600 rounded-lg transition-colors hover:bg-green-50"
                   title="Duplicate event"
                 >
                   <Copy size={18} />
                 </button>
                 <button
-                  onClick={onEdit}
-                  className="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                  onClick={(e) => { e.stopPropagation(); onEdit(); }}
+                  className="p-1.5 text-gray-500 hover:text-blue-600 rounded-lg transition-colors hover:bg-blue-50"
                   title="Edit event"
                 >
                   <Edit size={18} />
                 </button>
                 <button
-                  onClick={onDelete}
-                  className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                  onClick={(e) => { e.stopPropagation(); onDelete(); }}
+                  className="p-1.5 text-gray-500 hover:text-red-600 rounded-lg transition-colors hover:bg-red-50"
                   title="Delete event"
                 >
                   <Trash2 size={18} />
@@ -639,15 +669,16 @@ function EventCard({ event, enableAdmin, onEdit, onDelete, onDuplicate }) {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap gap-3">
-            {event.rsvpUrl && (
-              <button
-                onClick={() => handleRedirect(event.rsvpUrl)}
-                className="px-5 py-2.5 bg-[#ff002b] hover:bg-[#dc2f02] text-white rounded-lg transition-colors flex items-center gap-2"
-              >
-                Register Now
-                <ExternalLink size={18} />
-              </button>
-            )}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onRegister();
+              }}
+              className="px-5 py-2.5 bg-[#ff002b] hover:bg-[#dc2f02] text-white rounded-lg transition-colors flex items-center gap-2"
+            >
+              Register Now
+              {opensRsvpPopup(event) ? <CalendarCheck size={18} /> : <ExternalLink size={18} />}
+            </button>
           </div>
         </div>
       </div>
@@ -716,6 +747,7 @@ function AddEditEventModal({ isOpen, onClose, onSave, mode = 'add', initialData 
         type: initialData.type || 'Workshop',
         tags: initialData.tags || [],
         rsvpUrl: initialData.rsvpUrl || '',
+        rsvpCode: initialData.rsvpCode || '',
         organizer: initialData.organizer || 'Flivv',
         capacity: initialData.capacity || ''
       });
@@ -739,6 +771,7 @@ function AddEditEventModal({ isOpen, onClose, onSave, mode = 'add', initialData 
         type: 'Workshop',
         tags: [],
         rsvpUrl: '',
+        rsvpCode: '',
         organizer: 'Flivv',
         capacity: ''
       });
@@ -996,6 +1029,29 @@ function AddEditEventModal({ isOpen, onClose, onSave, mode = 'add', initialData 
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
                   placeholder="https://example.com/register"
                 />
+              </div>
+
+              {/* HubSpot RSVP short code */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  RSVP Short Code (HubSpot)
+                </label>
+                <input
+                  type="text"
+                  name="rsvpCode"
+                  value={formData.rsvpCode}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
+                  placeholder="HP"
+                />
+                <p className="mt-1 text-xs text-gray-500">
+                  Sent to the hidden HubSpot event field as
+                  {' '}"<span className="font-medium text-gray-700">{getRsvpEventValue({ ...formData }) || '—'}</span>".
+                  It must match an option of the "Site Location &amp; Date"
+                  property exactly; leave the code blank to build it from the
+                  title and venue.
+                </p>
               </div>
             </div>
 

@@ -25,7 +25,9 @@ export const readEvents = () => {
     }
     
     const fileData = fs.readFileSync(eventsFilePath, 'utf8');
-    return JSON.parse(fileData);
+    // Editors on Windows can save this file with a UTF-8 BOM, which JSON.parse
+    // rejects; strip it so the calendar keeps loading events.
+    return JSON.parse(fileData.replace(/^\uFEFF/, ''));
   } catch (error) {
     console.error('Error reading events:', error);
     return [];
