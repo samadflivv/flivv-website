@@ -36,5 +36,24 @@
     "updatedAt": "2026-12-03T11:05:29.938Z",
     "isPublished": true,
     "capacity": ""
+  },
+  {
+    "title": "Sales Meet at Hyatt Place",
+    "description": "Join us for dinner along with Premium Investment Options",
+    "start": "2027-01-30T11:30:00.000Z",
+    "end": "2027-01-30T16:30:00.000Z",
+    "country": "India",
+    "countryLabel": "Hyderabad",
+    "city": "Hyderabad",
+    "venue": "Hyatt Place - Banjara Hills",
+    "type": "Sales Meet",
+    "tags": [],
+    "rsvpUrl": "",
+    "rsvpCode": "HP",
+    "organizer": "Flivv",
+    "id": "evt-1798376201721-pwu1ftejx",
+    "createdAt": "2026-12-27T12:56:41.721Z",
+    "updatedAt": "2026-12-27T12:56:41.721Z",
+    "isPublished": true
   }
 ]

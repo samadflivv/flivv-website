@@ -33,7 +33,7 @@ const eventsData = {
     title: 'Sales Meets',
     href: '/salesmeets', 
     items: [
-      { name: 'Qatar', href: '/salesmeets?country=QA' },
+      // { name: 'Qatar', href: '/salesmeets?country=QA' },
       { name: 'India', href: '/salesmeets?country=India' }
     ]
   },
