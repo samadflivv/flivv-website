@@ -55,5 +55,24 @@
     "createdAt": "2026-12-27T12:56:41.721Z",
     "updatedAt": "2026-12-27T12:56:41.721Z",
     "isPublished": true
+  },
+  {
+    "title": "Sales Meet at Birds of Paradise",
+    "description": "1:1 Sales Meet\n",
+    "start": "2027-01-03T04:30:00.000Z",
+    "end": "2027-01-03T11:30:00.000Z",
+    "country": "India",
+    "countryLabel": "Hyderabad",
+    "city": "Thimmapur",
+    "venue": "Birds of Paradise",
+    "type": "Sales Meet",
+    "tags": [],
+    "rsvpUrl": "",
+    "rsvpCode": "BP SM",
+    "organizer": "Flivv",
+    "id": "evt-1798554248840-k7oi2iecv",
+    "createdAt": "2026-12-29T14:24:08.840Z",
+    "updatedAt": "2026-12-29T14:24:08.840Z",
+    "isPublished": true
   }
 ]
