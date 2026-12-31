@@ -38,6 +38,13 @@ const ContactpageSecondsection = () => {
       status: "active"
     },
 
+    {
+      country: "Bird of Paradise",
+      city: "Thimmapur",
+      address: "An HMDA-approved, lush green and vibrant venture spread across 6.5 acres, offering a peaceful environment and strategically located less than 1 km from NH-44",
+      status: "active"
+    },
+
     
 {
       country: "Gulmohar Villas",

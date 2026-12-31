@@ -98,6 +98,16 @@ const projectsData = [
     hasBadge: false,
     priority: true
   },
+
+  {
+    id: 6,
+    title: "Bird of Paradise",
+    location: "Thimmapur",
+    imageKey: "https://flivv-web-cdn.s3.ap-south-1.amazonaws.com/Bird%20of%20Paradise/Sunny%20Gravel%20Road%20to%20Gated%20Entrance.png",
+    description: "An HMDA-approved, lush green and vibrant venture spread across 6.5 acres, offering a peaceful environment and strategically located less than 1 km from NH-44.",
+    hasBadge: false,
+    priority: true
+  },
   
 ];
 
