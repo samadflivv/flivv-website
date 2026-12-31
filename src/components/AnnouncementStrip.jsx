@@ -26,13 +26,13 @@ import { ArrowRight, X } from "lucide-react";
  */
 
 const STRIP_TEXT =
-  "We're hosting our First Sales Meet at Airport Drive on 20th Dec 2026, Sunday. Get ready to unlock great deals \u2014 Book your visit now!";
+  "We're hosting our First Sales Meet at Birds of Paradise on 3rd Jan 2027, Sunday. Get ready to unlock great deals \u2014 Book your visit now!";
 const CTA_LABEL = "RSVP Now";
 const MODAL_TITLE = "Book your site visit";
 
 const HUBSPOT = {
   portalId: "21626983",
-  formId: "e363cc7b-c509-4bb2-87f9-82f01809a6a0",
+  formId: "c7f3f5a1-3672-42c1-bd6f-1e4875ed06b2",
   region: "na2",
   scriptUrl: "https://js-na2.hsforms.net/forms/embed/21626983.js",
   scriptId: "flivv-announcement-hubspot-embed",
